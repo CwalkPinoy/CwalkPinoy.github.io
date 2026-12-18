@@ -21,43 +21,8 @@
   <iframe
     id="Weather"
     title="Weather"
-    width="235"
-    height="100"
     src="https://wttr.in"
     scrolling="no">
   </iframe>
 </div>
 
-<style>
-  #weather-container {
-    width: 100%;           /* Fills the width of whatever parent element it's in */
-    max-width: 600px;      /* Optional: prevents it from getting overly huge on desktop */
-    aspect-ratio: 235 / 100; /* Keeps the exact proportions of the widget */
-    overflow: hidden;
-    position: relative;
-  }
-
-  #Weather {
-    width: 235px;          /* Original fixed width */
-    height: 100px;         /* Original fixed height */
-    border: none;
-    transform-origin: 0 0; /* Scales from the top-left corner */
-    display: block;
-  }
-</style>
-
-<script>
-  const container = document.getElementById('weather-container');
-  const iframe = document.getElementById('Weather');
-  const originalWidth = 235;
-
-  // Automatically recalculates the scale whenever the container changes size
-  const resizeObserver = new ResizeObserver(entries => {
-    for (let entry of entries) {
-      const scale = entry.contentRect.width / originalWidth;
-      iframe.style.transform = `scale(${scale})`;
-    }
-  });
-
-  resizeObserver.observe(container);
-</script>
